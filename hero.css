@@ -1,0 +1,300 @@
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Animated Gradient Background */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg,  #224433, #1F2F4C,  #556B2F , #362D2D );
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    z-index: -2;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.glass-card {
+    width: 80%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+    overflow: hidden; /* IMPORTANT */
+}
+
+.glass-card img {
+    flex: 1; /* Equal width for all 3 */
+    object-fit: cover;
+    height: 100%; /* Fill container height */
+    border-radius: 12px;
+    transition: transform 0.5s ease; box-shadow: 0.3s ease;
+    z-index: 1;
+    position: relative;
+}
+.glass-card img:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7); /* subtle but noticeable shadow */
+}
+
+.glass-card:hover img {
+    transform: scale(0.9);
+
+}
+
+/* Hover left image */
+.glass-card img:nth-child(1):hover {
+    transform: translateX(37%) scale(1);
+    z-index: 3;
+}
+
+/* Hover middle image */
+.glass-card img:nth-child(2):hover {
+    transform: scale(1.1);
+    z-index: 3;
+}
+
+/* Hover right image */
+.glass-card img:nth-child(3):hover {
+    transform: translateX(-37%) scale(1);
+    z-index: 3;
+}
+/* Gallery Hover Effect */
+/* .glass-card {
+    position: relative;
+}
+
+.glass-card img {
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+/* When hovering over the container */
+/* .glass-card:hover img:nth-child(1) {
+    transform: translateX(20%) scale(0.95);
+    z-index: 3;
+}
+
+.glass-card:hover img:nth-child(2) {
+    transform: scale(1.1);
+    z-index: 2; /* Bring to front */
+/* }
+
+.glass-card:hover img:nth-child(3) {
+    transform: translateX(-20%) scale(0.95);
+    z-index: 3;
+}  */
+
+/* Glassmorphism Card */
+/* .glass-card {
+    width: 80%;
+    max-width: 1000px;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+}
+.glass-card img {
+    flex: 1;
+    object-fit: cover;
+    border-radius: 12px;
+} */
+
+/* Hero Content */
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    animation: fadeInUp 1.2s ease forwards;
+    opacity: 0;
+}
+.hero-content .typing {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.hero-content .motto {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 1.4s ease forwards;
+    opacity: 0;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    animation: fadeInUp 1.6s ease forwards;
+    opacity: 0;
+}
+
+/* Entry Animation */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.hero-buttons .btn.primary {
+    background: linear-gradient(270deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+    background-size: 600% 600%;
+    animation: gradientAnimation 15s ease infinite;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.hero-buttons .btn.primary:hover {
+    background-position: right center;
+    transform: scale(1.05);
+}
+.hero-buttons .btn.secondary {
+    position: relative;
+    border: 2px solid #fff;
+    color: #fff;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+.hero-buttons .btn.secondary::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    transition: transform 0.6s ease-out;
+    z-index: 0;
+}
+
+.hero-buttons .btn.secondary:hover {
+    color: black;
+    border-color: white;
+    box-shadow: 0 0 20px rgba(38, 20, 4, 0.374);
+}
+
+.hero-buttons .btn.secondary:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.hero-buttons .btn.secondary span {
+    position: relative;
+    z-index: 1;
+}
+
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+    z-index: -1;
+}
+.blob1 {
+    width: 300px; height: 300px;
+    background: #ff4b6e;
+    top: 10%; left: 15%;
+}
+.blob2 {
+    width: 400px; height: 400px;
+    background: #2575fc;
+    bottom: 10%; right: 10%;
+    animation-delay: 2s;
+}
+.blob3 {
+    width: 250px; height: 250px;
+    background: #ff9e4b;
+    top: 50%; right: 30%;
+    animation-delay: 4s;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+/* Floating Elements (PNG) */
+.float {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+}
+.float1 { top: 62%; left: 75%; width: 50px; animation-delay: 3s; }
+
+    
+@media (max-width: 768px) {
+    .glass-card {
+        width: 95%;
+        height: auto; /* Remove fixed aspect ratio on small screens */
+        aspect-ratio: 16/9;
+        padding: 0.5rem;
+        gap: 0.5rem;
+    }
+    .glass-card img {
+        flex: 1;
+        max-height: 100%; /* Shrink height */
+        object-fit: cover;
+
+    }
+}
+
+@media (max-width: 480px) {
+    .glass-card img {
+        max-height: 90px; /* Extra shrink for very small screens */
+    }
+}
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .hero-content .motto {
+        font-size: 0.9rem;
+    }
